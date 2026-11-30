@@ -3,6 +3,7 @@ import { PaginationOpts } from "../meta";
 import {
   Organization,
   OrganizationInvitation,
+  OrganizationResourcesHosting,
   PaginatedOrganizationEvents,
   PaginatedOrganizationInvitations,
   PaginatedOrganizationMembers,
@@ -109,6 +110,20 @@ export default class Organizations {
         .authApiClient()
         .get(`/organizations/${id}/can`, { params: { scope } }),
       "can",
+    );
+  }
+
+  /**
+   * Check whether apps and databases can be created in the projects of an
+   * organization. Any member of the organization is allowed to check.
+   * @param id ID of the organization
+   * @return Promise that when resolved returns the verdict and its reasons.
+   */
+  canHostResources(id: string): Promise<OrganizationResourcesHosting> {
+    return unpackData(
+      this._client
+        .authApiClient()
+        .get(`/organizations/${id}/can_host_resources`),
     );
   }
 

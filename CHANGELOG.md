@@ -1,5 +1,7 @@
 ## Unreleased
 
+* feat(organizations): add `canHostResources()` method to check whether apps and databases can be created in the projects of an organization
+
 ## 0.24.5
 
 * fix: make myhoard_enabled an optional field - #655

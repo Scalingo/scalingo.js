@@ -152,6 +152,17 @@ describe("Organizations#can", () => {
   );
 });
 
+describe("Organizations#canHostResources", () => {
+  testGetter(
+    "https://auth.scalingo.com/v1/organizations/org-id/can_host_resources",
+    null,
+    null,
+    (client) => {
+      return new Organizations(client).canHostResources("org-id");
+    },
+  );
+});
+
 describe("Organizations#events", () => {
   testParamsGetter(
     "https://auth.scalingo.com/v1/organizations/org-id/events",
