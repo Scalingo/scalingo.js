@@ -35,6 +35,17 @@ export interface Organization {
 /** Role of a member within an organization */
 export type OrganizationMemberRole = "admin" | "member";
 
+/** Whether apps and databases can be created in the projects of an organization */
+export interface OrganizationResourcesHosting {
+  can_host_resources: boolean;
+  /**
+   * Why the organization cannot host resources, empty when it can.
+   * Codes are defined by the API, e.g. `billing_profile_missing` or
+   * `payment_method_missing`.
+   */
+  reasons: { code: string }[];
+}
+
 /** Administrator of an organization, as returned by the list endpoint with `with_admins: true` */
 export interface OrganizationAdmin {
   /** Unique id (uuid) of the user */
