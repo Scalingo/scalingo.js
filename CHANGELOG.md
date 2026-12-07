@@ -1,5 +1,7 @@
 ## Unreleased
 
+* feat(addons): add optional `config_vars` to `AddonProvider`, the ordered list of environment variable names configured for the addon provider in the catalog
+
 ## 0.24.6
 
 * feat(organizations): add `canHostResources()` method to check whether apps and databases can be created in the projects of an organization
