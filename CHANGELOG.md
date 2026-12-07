@@ -1,6 +1,6 @@
 ## Unreleased
 
-* feat(addons): add optional `base_env_var_name` to `AddonProvider`, returned for dedicated addon providers
+* feat(addons): add optional `config_vars` to `AddonProvider`, the ordered list of environment variable names configured for the addon provider in the catalog
 
 ## 0.24.6
 

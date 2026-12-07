@@ -70,8 +70,8 @@ export interface AddonProvider {
   /** Embedded array of plans for this addon */
   plans: Plan[];
   hds_available: boolean;
-  /** Base name of the environment variable injected by a dedicated addon (e.g. SCALINGO_MYSQL_URL), only returned for dedicated addon providers */
-  base_env_var_name?: string | null;
+  /** Ordered names of the environment variables configured for this addon provider (e.g. ["SCALINGO_MYSQL_URL"]). Names only, no values */
+  config_vars?: string[];
 }
 
 export interface Category {
