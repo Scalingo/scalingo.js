@@ -1,5 +1,7 @@
 ## Unreleased
 
+* feat(addons): add optional `base_env_var_name` to `AddonProvider`, returned for dedicated addon providers
+
 ## 0.24.6
 
 * feat(organizations): add `canHostResources()` method to check whether apps and databases can be created in the projects of an organization
