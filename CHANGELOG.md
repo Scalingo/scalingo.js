@@ -1,5 +1,7 @@
 ## Unreleased
 
+## 0.24.7
+
 * feat(addons): add optional `config_vars` to `AddonProvider`, the ordered list of environment variable names configured for the addon provider in the catalog
 
 ## 0.24.6
