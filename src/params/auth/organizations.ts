@@ -23,6 +23,11 @@ export interface BulkCreateInvitationsParams {
   emails: string[];
 }
 
+export interface SearchMembersParams {
+  /** Case-insensitive term matched against usernames and emails */
+  q?: string;
+}
+
 export interface EventsParams {
   /** Page number */
   page?: number;

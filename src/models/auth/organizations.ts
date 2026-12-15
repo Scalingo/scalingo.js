@@ -183,6 +183,17 @@ export interface PaginatedOrganizationMembers {
   meta: OrganizationPaginationMeta;
 }
 
+/**
+ * Result of a search among the members and invitations of an organization.
+ * Each list holds at most 50 entries: a list of that size may be incomplete.
+ */
+export interface OrganizationMembersSearch {
+  /** Matching members */
+  members: OrganizationMember[];
+  /** Matching invitations, expired ones included */
+  invitations: OrganizationInvitation[];
+}
+
 /** Meta information of a paginated list of organization invitations */
 export interface OrganizationInvitationsMeta extends OrganizationPaginationMeta {
   /** Number of non-expired invitations across all pages */

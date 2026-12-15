@@ -200,6 +200,17 @@ describe("Organizations#members", () => {
   );
 });
 
+describe("Organizations#searchMembers", () => {
+  testParamsGetter(
+    "https://auth.scalingo.com/v1/organizations/org-id/members/search",
+    { q: "alice" },
+    null,
+    (client) => {
+      return new Organizations(client).searchMembers("org-id", { q: "alice" });
+    },
+  );
+});
+
 describe("Organizations#destroyMember", () => {
   const url =
     "https://auth.scalingo.com/v1/organizations/org-id/members/membership-id";

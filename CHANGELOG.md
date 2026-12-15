@@ -1,5 +1,7 @@
 ## Unreleased
 
+* feat(organizations): add `searchMembers()` method to search the members and invitations of an organization, at most 50 of each
+
 ## 0.24.7
 
 * feat(addons): add optional `config_vars` to `AddonProvider`, the ordered list of environment variable names configured for the addon provider in the catalog
