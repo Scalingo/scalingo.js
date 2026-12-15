@@ -1,6 +1,6 @@
 ## Unreleased
 
-* feat(organizations): add `searchMembers()` method to search the members and invitations of an organization, at most 50 of each
+* feat(organizations): add `searchMembers()` method to search the members and invitations of an organization; each list is capped by the API and `meta` tells whether it is incomplete
 
 ## 0.24.7
 
