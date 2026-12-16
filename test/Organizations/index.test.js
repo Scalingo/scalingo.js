@@ -201,6 +201,40 @@ describe("Organizations#members", () => {
 });
 
 describe("Organizations#searchMembers", () => {
+  it("returns both lists with their pagination", async () => {
+    const pagination = (total_count) => ({
+      pagination: {
+        current_page: 1,
+        next_page: total_count > 1 ? 2 : null,
+        previous_page: null,
+        total_pages: total_count,
+        total_count,
+        per_page: 1,
+      },
+    });
+    const body = {
+      members: [{ id: "member-id" }],
+      invitations: [{ id: "invitation-id" }],
+      meta: { members: pagination(1), invitations: pagination(3) },
+    };
+    const client = new Client("test-token");
+    const mock = new MockAdapter(axios);
+    mock
+      .onGet(
+        "https://auth.scalingo.com/v1/organizations/org-id/members/search",
+        {
+          params: { q: "alice" },
+        },
+      )
+      .reply(200, body);
+
+    const result = await new Organizations(client).searchMembers("org-id", {
+      q: "alice",
+    });
+
+    expect(result).to.deep.eq(body);
+  });
+
   testParamsGetter(
     "https://auth.scalingo.com/v1/organizations/org-id/members/search",
     { q: "alice" },

@@ -183,25 +183,20 @@ export interface PaginatedOrganizationMembers {
   meta: OrganizationPaginationMeta;
 }
 
-/** Completeness of the lists returned by a members search */
-export interface OrganizationMembersSearchMeta {
-  /** Whether more members match than the returned ones */
-  members_truncated: boolean;
-  /** Whether more invitations match than the returned ones */
-  invitations_truncated: boolean;
-}
-
 /**
  * Result of a search among the members and invitations of an organization.
- * Each list is capped by the API: `meta` tells whether a list is incomplete.
+ * Each list is the first page of its matches: its pagination tells whether more exist.
  */
 export interface OrganizationMembersSearch {
   /** Matching members, sorted by username */
   members: OrganizationMember[];
   /** Matching invitations, expired ones included, active ones first */
   invitations: OrganizationInvitation[];
-  /** Meta information */
-  meta: OrganizationMembersSearchMeta;
+  /** Pagination information of each list */
+  meta: {
+    members: OrganizationPaginationMeta;
+    invitations: OrganizationPaginationMeta;
+  };
 }
 
 /** Meta information of a paginated list of organization invitations */

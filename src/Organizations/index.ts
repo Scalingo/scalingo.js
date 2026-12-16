@@ -153,7 +153,7 @@ export default class Organizations {
    * @param id ID of the organization
    * @param opts Search parameters
    * @return Promise that when resolved returns the matching members and invitations.
-   * Each list is capped by the API (currently 50 entries): `meta` tells whether a list is incomplete.
+   * Each list is the first page of its matches (currently 50 entries): its `meta` pagination tells whether more exist.
    */
   searchMembers(
     id: string,

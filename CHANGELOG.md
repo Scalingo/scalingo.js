@@ -2,7 +2,7 @@
 
 ## 0.24.8
 
-* feat(organizations): add `searchMembers()` method to search the members and invitations of an organization; each list is capped by the API and `meta` tells whether it is incomplete
+* feat(organizations): add `searchMembers()` method to search the members and invitations of an organization; each list is the first page of its matches, with its pagination in `meta`
 
 ## 0.24.7
 
