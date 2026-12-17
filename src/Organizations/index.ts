@@ -3,6 +3,7 @@ import { PaginationOpts } from "../meta";
 import {
   Organization,
   OrganizationInvitation,
+  OrganizationMembersSearch,
   OrganizationResourcesHosting,
   PaginatedOrganizationEvents,
   PaginatedOrganizationInvitations,
@@ -14,6 +15,7 @@ import {
   CreateParams,
   EventsParams,
   IndexParams,
+  SearchMembersParams,
   UpdateParams,
 } from "../params/auth/organizations";
 import { unpackData } from "../utils";
@@ -142,6 +144,25 @@ export default class Organizations {
       this._client
         .authApiClient()
         .get(`/organizations/${id}/members`, { params: opts }),
+    );
+  }
+
+  /**
+   * Search the members and the invitations of an organization at once.
+   * Only organization admins are allowed to do so.
+   * @param id ID of the organization
+   * @param opts Search parameters
+   * @return Promise that when resolved returns the matching members and invitations.
+   * Each list is the first page of its matches (currently 50 entries): its `meta` pagination tells whether more exist.
+   */
+  searchMembers(
+    id: string,
+    opts?: SearchMembersParams,
+  ): Promise<OrganizationMembersSearch> {
+    return unpackData(
+      this._client
+        .authApiClient()
+        .get(`/organizations/${id}/members/search`, { params: opts }),
     );
   }
 

@@ -183,6 +183,22 @@ export interface PaginatedOrganizationMembers {
   meta: OrganizationPaginationMeta;
 }
 
+/**
+ * Result of a search among the members and invitations of an organization.
+ * Each list is the first page of its matches: its pagination tells whether more exist.
+ */
+export interface OrganizationMembersSearch {
+  /** Matching members, sorted by username */
+  members: OrganizationMember[];
+  /** Matching invitations, expired ones included, active ones first */
+  invitations: OrganizationInvitation[];
+  /** Pagination information of each list */
+  meta: {
+    members: OrganizationPaginationMeta;
+    invitations: OrganizationPaginationMeta;
+  };
+}
+
 /** Meta information of a paginated list of organization invitations */
 export interface OrganizationInvitationsMeta extends OrganizationPaginationMeta {
   /** Number of non-expired invitations across all pages */
