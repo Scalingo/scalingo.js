@@ -55,8 +55,8 @@ export class Tokens {
    * Revoke a token
    * @param id The id of the token to revoke
    */
-  revoke(id: string): Promise<void> {
-    return unpackData(
+  async revoke(id: string): Promise<void> {
+    await unpackData(
       this._client.authApiClient().patch(`/tokens/${id}/revoke`),
     );
   }

@@ -53,7 +53,7 @@ describe("Tokens#revoke", () => {
 
     const result = await new Tokens(client).revoke("some-id");
 
-    expect(result).to.satisfy((value) => value === undefined || value === "");
+    expect(result).to.be.undefined;
     expect(mock.history.patch).to.have.length(1);
     expect(mock.history.patch[0].headers.Authorization).to.eq(
       "Bearer test-token",
