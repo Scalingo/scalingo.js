@@ -1,5 +1,7 @@
 ## Unreleased
 
+* feat(tokens): add `revoke()` method to revoke an API token
+
 ## 0.24.8
 
 * feat(organizations): add `searchMembers()` method to search the members and invitations of an organization; each list is the first page of its matches, with its pagination in `meta`
