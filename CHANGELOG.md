@@ -1,6 +1,7 @@
 ## Unreleased
 
 * feat(tokens): add `revoke()` method to revoke an API token
+* feat(tokens): add the optional `revoked_at` field to the `Token` model
 
 ## 0.24.8
 
