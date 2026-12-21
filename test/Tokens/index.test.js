@@ -1,3 +1,9 @@
+import axios from "axios";
+import MockAdapter from "axios-mock-adapter";
+import { expect } from "chai";
+
+import { Client } from "../../src";
+import { APIError } from "../../src/errors";
 import Tokens from "../../src/Tokens";
 import { testDelete, testGetter, testPost, testUpdate } from "../utils/http";
 
@@ -35,6 +41,46 @@ describe("Tokens#renew", () => {
       return new Tokens(client).renew("some-id");
     },
   );
+});
+
+describe("Tokens#revoke", () => {
+  const url = "https://auth.scalingo.com/v1/tokens/some-id/revoke";
+
+  it("revokes the token and resolves without a body on a 204", async () => {
+    const client = new Client("test-token");
+    const mock = new MockAdapter(axios);
+    mock.onPatch(url).reply(204);
+
+    const result = await new Tokens(client).revoke("some-id");
+
+    expect(result).to.be.undefined;
+    expect(mock.history.patch).to.have.length(1);
+    expect(mock.history.patch[0].headers.Authorization).to.eq(
+      "Bearer test-token",
+    );
+    expect(mock.history.patch[0].data).to.be.undefined;
+  });
+
+  [
+    { status: 404, body: { error: "not found" } },
+    { status: 401, body: { error: "unauthorized" } },
+  ].forEach(({ status, body }) => {
+    it(`returns an APIError when the API responds with ${status}`, async () => {
+      const client = new Client("test-token");
+      const mock = new MockAdapter(axios);
+      mock.onPatch(url).reply(status, body);
+
+      try {
+        await new Tokens(client).revoke("some-id");
+      } catch (error) {
+        expect(error).to.be.an.instanceOf(APIError);
+        expect(error.status).to.eq(status);
+        expect(error.data).to.deep.eq(body);
+        return;
+      }
+      expect.fail("The method did not throw");
+    });
+  });
 });
 
 describe("Tokens#destroy", () => {
