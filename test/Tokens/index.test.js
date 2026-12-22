@@ -32,6 +32,30 @@ describe("Tokens#create", () => {
   );
 });
 
+describe("Tokens#create with a lifetime", () => {
+  testPost(
+    "https://auth.scalingo.com/v1/tokens",
+    null,
+    { name: "some-token", expires_in: "30d" },
+    "token",
+    (client) => {
+      return new Tokens(client).create("some-token", { expires_in: "30d" });
+    },
+  );
+});
+
+describe("Tokens#create without expiration", () => {
+  testPost(
+    "https://auth.scalingo.com/v1/tokens",
+    null,
+    { name: "some-token", expires_in: null },
+    "token",
+    (client) => {
+      return new Tokens(client).create("some-token", { expires_in: null });
+    },
+  );
+});
+
 describe("Tokens#renew", () => {
   testUpdate(
     "https://auth.scalingo.com/v1/tokens/some-id/renew",

@@ -1,5 +1,7 @@
 ## Unreleased
 
+* feat(tokens): `create()` accepts an `expires_in` option (`1h`, `1d`, `7d`, `30d`, `365d`, or `null` for a token that never expires) to set the lifetime of the new API token
+
 ## 0.24.9
 
 * feat(tokens): add `revoke()` method to revoke an API token

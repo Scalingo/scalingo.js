@@ -2,6 +2,7 @@ import axios from "axios";
 
 import { Client } from "..";
 import { Token } from "../models/auth/tokens";
+import { CreateParams } from "../params/auth/tokens";
 import { unpackData } from "../utils";
 
 /**
@@ -30,11 +31,12 @@ export class Tokens {
   /**
    * Create a new token
    * @param name The name of the new token
+   * @param opts.expires_in Lifetime of the token, null for a token that never expires
    * @return The newly created token
    */
-  create(name: string): Promise<Token> {
+  create(name: string, opts?: CreateParams): Promise<Token> {
     return unpackData(
-      this._client.authApiClient().post("/tokens", { name }),
+      this._client.authApiClient().post("/tokens", { name, ...opts }),
       "token",
     );
   }
