@@ -22,5 +22,6 @@ export * from "./notification_platforms";
 export * from "./notifiers";
 export * from "./projects";
 export * from "./scm_repo_links";
+export * from "./sources";
 export * from "./stacks";
 export * from "./stats";

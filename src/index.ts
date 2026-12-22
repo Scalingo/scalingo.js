@@ -29,6 +29,7 @@ import Projects from "./Projects";
 import Regions from "./Regions";
 import SCMIntegrations from "./SCMIntegrations";
 import SCMRepoLinks from "./SCMRepoLinks";
+import Sources from "./Sources";
 import Stacks from "./Stacks";
 import Stats from "./Stats";
 import Tokens from "./Tokens";
@@ -117,6 +118,7 @@ export class Client {
   Regions = new Regions(this);
   SCMIntegrations = new SCMIntegrations(this);
   SCMRepoLinks = new SCMRepoLinks(this);
+  Sources = new Sources(this);
   Stacks = new Stacks(this);
   Stats = new Stats(this);
   Tokens = new Tokens(this);
