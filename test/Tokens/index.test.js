@@ -18,6 +18,34 @@ describe("Tokens#list", () => {
   );
 });
 
+describe("Tokens#list query parameters", () => {
+  const url = "https://auth.scalingo.com/v1/tokens";
+
+  it("lists only active tokens without parameters", async () => {
+    const mock = new MockAdapter(axios);
+    mock.onGet(url).reply(200, { tokens: [] });
+
+    await new Tokens(new Client("test-token")).all();
+
+    expect(mock.history.get[0].params).to.be.undefined;
+  });
+
+  it("requests inactive tokens when include_inactive is set", async () => {
+    const tokens = [{ id: "some-id", revoked_at: "2027-01-16T15:40:00.000Z" }];
+    const mock = new MockAdapter(axios);
+    mock
+      .onGet(url, { params: { include_inactive: true } })
+      .reply(200, { tokens });
+
+    const result = await new Tokens(new Client("test-token")).all({
+      include_inactive: true,
+    });
+
+    expect(result).to.deep.eq(tokens);
+    expect(mock.history.get[0].params).to.deep.eq({ include_inactive: true });
+  });
+});
+
 describe("Tokens#create", () => {
   const expectedBody = { name: "some-token" };
 

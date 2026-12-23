@@ -8,3 +8,8 @@ export interface CreateParams {
    */
   expires_in?: TokenLifetime | null;
 }
+
+export interface ListParams {
+  /** Also list the tokens expired or revoked recently */
+  include_inactive?: boolean;
+}
