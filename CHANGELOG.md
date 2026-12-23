@@ -1,5 +1,7 @@
 ## Unreleased
 
+## 0.24.11
+
 * feat(tokens): add `rotate()` method to replace an API token through the `PATCH /tokens/:id/rotate` endpoint; `renew()` keeps calling its legacy endpoint for backward compatibility
 
 ## 0.24.10
