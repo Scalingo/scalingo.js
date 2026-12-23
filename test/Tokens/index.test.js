@@ -56,6 +56,31 @@ describe("Tokens#create without expiration", () => {
   );
 });
 
+describe("Tokens#rotate", () => {
+  const url = "https://auth.scalingo.com/v1/tokens/some-id/rotate";
+
+  testUpdate(url, null, "token", (client) => {
+    return new Tokens(client).rotate("some-id");
+  });
+
+  it("returns an APIError when the token cannot be rotated", async () => {
+    const client = new Client("test-token");
+    const mock = new MockAdapter(axios);
+    mock.onPatch(url).reply(404, { error: "not found" });
+
+    try {
+      await new Tokens(client).rotate("some-id");
+    } catch (error) {
+      expect(error).to.be.an.instanceOf(APIError);
+      expect(error.status).to.eq(404);
+      expect(error.data).to.deep.eq({ error: "not found" });
+      expect(mock.history.patch).to.have.length(1);
+      return;
+    }
+    expect.fail("The method did not throw");
+  });
+});
+
 describe("Tokens#renew", () => {
   testUpdate(
     "https://auth.scalingo.com/v1/tokens/some-id/renew",

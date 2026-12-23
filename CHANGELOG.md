@@ -1,5 +1,7 @@
 ## Unreleased
 
+* feat(tokens): add `rotate()` method to replace an API token through the `PATCH /tokens/:id/rotate` endpoint; `renew()` keeps calling its legacy endpoint for backward compatibility
+
 ## 0.24.10
 
 * feat(tokens): `create()` accepts an `expires_in` option (`1h`, `1d`, `7d`, `30d`, `365d`, or `null` for a token that never expires) to set the lifetime of the new API token
