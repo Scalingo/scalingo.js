@@ -6,6 +6,7 @@
 
 ## 0.24.10
 
+* feat(tokens): `all()` accepts an `include_inactive` option to also list expired and revoked API tokens that have not been deleted. By default, only active tokens are listed
 * feat(tokens): `create()` accepts an `expires_in` option (`1h`, `1d`, `7d`, `30d`, `365d`, or `null` for a token that never expires) to set the lifetime of the new API token
 
 ## 0.24.9

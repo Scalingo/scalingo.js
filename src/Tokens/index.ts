@@ -2,7 +2,7 @@ import axios from "axios";
 
 import { Client } from "..";
 import { Token } from "../models/auth/tokens";
-import { CreateParams } from "../params/auth/tokens";
+import { CreateParams, ListParams } from "../params/auth/tokens";
 import { unpackData } from "../utils";
 
 /**
@@ -22,10 +22,14 @@ export class Tokens {
 
   /**
    * List all known tokens
+   * @param params.include_inactive Also list expired and revoked API tokens that have not been deleted. By default, only active tokens are listed.
    * @return A list of tokens
    */
-  all(): Promise<Token[]> {
-    return unpackData(this._client.authApiClient().get("/tokens"), "tokens");
+  all(params?: ListParams): Promise<Token[]> {
+    return unpackData(
+      this._client.authApiClient().get("/tokens", { params }),
+      "tokens",
+    );
   }
 
   /**
