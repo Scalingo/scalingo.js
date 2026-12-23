@@ -1,6 +1,6 @@
 ## Unreleased
 
-* feat(tokens): `all()` accepts an `include_inactive` option to also list the API tokens expired or revoked recently
+* feat(tokens): `all()` accepts an `include_inactive` option to also list expired and revoked API tokens that have not been deleted. By default, only active tokens are listed
 
 ## 0.24.10
 

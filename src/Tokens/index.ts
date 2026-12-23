@@ -22,7 +22,7 @@ export class Tokens {
 
   /**
    * List all known tokens
-   * @param params.include_inactive Also list the tokens expired or revoked recently, only active tokens are listed by default
+   * @param params.include_inactive Also list expired and revoked API tokens that have not been deleted. By default, only active tokens are listed.
    * @return A list of tokens
    */
   all(params?: ListParams): Promise<Token[]> {

@@ -10,6 +10,6 @@ export interface CreateParams {
 }
 
 export interface ListParams {
-  /** Also list the tokens expired or revoked recently */
+  /** Also list expired and revoked API tokens that have not been deleted. By default, only active tokens are listed. */
   include_inactive?: boolean;
 }
