@@ -42,7 +42,21 @@ export class Tokens {
   }
 
   /**
-   * Renew a token
+   * Rotate a token: the token is revoked and replaced by a new one with the
+   * same name and lifetime, a new ID and a new secret
+   * @param id The id of the token to rotate
+   * @return The newly created token
+   */
+  rotate(id: string): Promise<Token> {
+    return unpackData(
+      this._client.authApiClient().patch(`/tokens/${id}/rotate`),
+      "token",
+    );
+  }
+
+  /**
+   * Renew a token, through the legacy endpoint of the rotation.
+   * Prefer `rotate()` for new usages.
    * @param id The id of the token to renew
    * @return The newly created token
    */
