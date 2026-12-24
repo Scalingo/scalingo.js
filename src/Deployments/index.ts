@@ -1,7 +1,10 @@
 import { Client } from "..";
 import { PaginationOpts } from "../meta";
 import { DeploymentsResult, Deployment } from "../models/regional/deployments";
-import { CreateParams } from "../params/regional/deployments";
+import {
+  CreateFromSourceParams,
+  CreateParams,
+} from "../params/regional/deployments";
 import { unpackData } from "../utils";
 
 /**
@@ -39,10 +42,14 @@ export default class Deployments {
    * Create a deployment from an archive
    * @see https://developers.scalingo.com/deployments#trigger-manually-a-deployment-from-an-archive
    * @param appId ID of the app
-   * @param opts optional parameters
-   * @return List of deployments for this app
+   * @param deployment source ID or archive URL and optional parameters
+   * @return The created deployment
+   * @throws {APIError} When the uploaded source has expired (410).
    */
-  create(appId: string, deployment: CreateParams): Promise<Deployment> {
+  create(
+    appId: string,
+    deployment: CreateParams | CreateFromSourceParams,
+  ): Promise<Deployment> {
     return unpackData(
       this._client
         .apiClient()
